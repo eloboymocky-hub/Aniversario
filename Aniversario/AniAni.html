@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Flores — Entrada</title>
+<style>
+  :root{
+    --bg1: #06060a;
+    --bg2: #0f1720;
+    --pink:#ff99b6;
+    --pink-strong:#ff7aa3;
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: radial-gradient(circle at 20% 20%, #0c1220 0%, #070711 35%, #020204 100%);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    color:#fff;
+    overflow:hidden;
+    padding:32px;
+    box-sizing:border-box;
+  }
+
+  /* tarjeta centrada */
+  .card {
+    width: min(840px, 94vw);
+    max-width: 920px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    position:relative;
+  }
+
+  /* contenedor para la ilustración (levita ligeramente) */
+  .visual{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 6px 0 0 0;
+    transform-origin:center;
+    animation: floaty 4s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%{ transform: translateY(0px); }
+    100%{ transform: translateY(-8px); }
+  }
+
+  /* SVG responsivo */
+  .flowers-svg{
+    width: clamp(260px, 46vmin, 520px);
+    height: auto;
+    display:block;
+  }
+
+  /* botón */
+  #miBoton{
+    background: linear-gradient(180deg, var(--pink), var(--pink-strong));
+    color: #fff;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 40px;
+    font-size: 20px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow: 0 10px 24px rgba(255,153,182,0.18), 0 3px 8px rgba(0,0,0,0.35);
+    transition: transform .18s ease, box-shadow .18s ease;
+    z-index:2;
+  }
+  #miBoton:hover{ transform: translateY(-4px) scale(1.02); box-shadow: 0 18px 40px rgba(255,153,182,0.22); }
+  #miBoton:active{ transform: translateY(-1px) scale(0.995); }
+
+  /* pequeñas chispas/luciérnagas alrededor */
+  .spark { position:absolute; width:8px; height:8px; border-radius:50%; pointer-events:none; box-shadow:0 0 10px rgba(255,240,150,0.9); opacity:0; }
+  .s1{ background: #ffe97f; left: 28%; top:18%; animation: blink 3.2s infinite 0s; }
+  .s2{ background: #ffd86a; left: 54%; top:22%; animation: blink 3.6s infinite .3s; }
+  .s3{ background: #fff3a0; left: 46%; top:12%; animation: blink 2.9s infinite .6s; }
+  .s4{ background: #ffe7a8; left: 36%; top:10%; animation: blink 4s infinite .9s; }
+  @keyframes blink {
+    0%{opacity:0; transform:scale(.6);}
+    45%{opacity:1; transform:scale(1.2);}
+    100%{opacity:0; transform:scale(.6);}
+  }
+
+  /* texto auxiliar si quieres (opcional) */
+  .subtitle{
+    color: #e9eef7;
+    font-size: 14px;
+    opacity: .9;
+    text-align:center;
+    margin-top:0;
+    margin-bottom:10px;
+  }
+
+  /* responsive ajustes */
+  @media (max-width:520px){
+    .card{ padding:18px; border-radius:16px; }
+    #miBoton{ font-size:18px; padding:12px 28px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" role="main" aria-label="Tarjeta de flores">
+    <div class="visual" aria-hidden="false">
+      <!-- SVG: tres flores amarillas estilizadas (integrado para que no falte nada) -->
+      <svg class="flowers-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <linearGradient id="stemGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#42b983"/>
+            <stop offset="100%" stop-color="#1e6f3f"/>
+          </linearGradient>
+        </defs>
+
+        <!-- background subtle dots -->
+        <rect x="0" y="0" width="600" height="600" fill="transparent"/>
+        <!-- left tall grass -->
+        <path d="M60 380 C40 320, 20 260, 40 180" stroke="#0b5f33" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.95"/>
+        <path d="M120 420 C90 360, 60 300, 80 230" stroke="#0e6c3b" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.9"/>
+        <!-- right grass -->
+        <path d="M480 420 C500 360, 540 310, 520 230" stroke="#0b5f33" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
+
+        <!-- center stems group -->
+        <g transform="translate(300,420)" filter="" style="transform-origin:center bottom;">
+          <!-- left stem -->
+          <g class="stem1" style="transform-origin:center bottom; animation: sway1 2.8s ease-in-out infinite;">
+            <path d="M -70 0 C -75 -60, -85 -140, -55 -210" fill="none" stroke="url(#stemGrad)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M -90 -110 C -70 -100, -40 -90, -50 -70" fill="#11683a" transform="rotate(-16 -70 -90)"/>
+            <!-- flower head -->
+            <g transform="translate(-55,-220)">
+              <g transform="translate(0,0)">
+                <!-- petals -->
+                <g fill="url(#petal)" stroke="rgba(0,0,0,0.0)">
+                  <ellipse cx="0" cy="0" rx="20" ry="34" fill="#ffed5b" transform="rotate(0) translate(0,0)"/>
+                  <ellipse cx="0" cy="0" rx="20" ry="34" fill="#ffeb3b" transform="rotate(72) translate(0,0)"/>
+                  <ellipse cx="0" cy="0" rx="20" ry="34" fill="#f9d904" transform="rotate(144) translate(0,0)"/>
+                  <ellipse cx="0" cy="0" rx="20" ry="34" fill="#ffd83b" transform="rotate(216) translate(0,0)"/>
+                  <ellipse cx="0" cy="0" rx="20" ry="34" fill="#ffee60" transform="rotate(288) translate(0,0)"/>
+                </g>
+                <circle cx="0" cy="0" r="10" fill="#ffcf2a" stroke="#ffd74a" stroke-width="2" style="filter:url(#glow)"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- center stem -->
+          <g class="stem2" style="transform-origin:center bottom; animation: sway2 3.2s ease-in-out infinite;">
+            <path d="M 0 0 C 0 -70, 8 -150, 5 -220" fill="none" stroke="url(#stemGrad)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 10 -80 C -6 -70, 20 -60, 8 -50" fill="#178a45" transform="rotate(14 0 -70)"/>
+            <g transform="translate(8,-240)">
+                <g>
+                  <ellipse cx="0" cy="0" rx="24" ry="38" fill="#fffb60" transform="rotate(10)"/>
+                  <ellipse cx="0" cy="0" rx="24" ry="38" fill="#ffea3b" transform="rotate(82)"/>
+                  <ellipse cx="0" cy="0" rx="24" ry="38" fill="#ffd83b" transform="rotate(154)"/>
+                  <ellipse cx="0" cy="0" rx="24" ry="38" fill="#ffec57" transform="rotate(226)"/>
+                  <ellipse cx="0" cy="0" rx="24" ry="38" fill="#fff46b" transform="rotate(298)"/>
+                </g>
+                <circle cx="0" cy="0" r="12" fill="#ffd24d" stroke="#fff1a8" stroke-width="2" style="filter:url(#glow)"/>
+            </g>
+          </g>
+
+          <!-- right stem -->
+          <g class="stem3" style="transform-origin:center bottom; animation: sway3 2.6s ease-in-out infinite;">
+            <path d="M 70 0 C 72 -60, 78 -120, 55 -190" fill="none" stroke="url(#stemGrad)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M 90 -100 C 70 -90, 40 -80, 50 -60" fill="#1d8041" transform="rotate(22 70 -90)"/>
+            <g transform="translate(55,-200)">
+              <g>
+                <ellipse cx="0" cy="0" rx="18" ry="30" fill="#fff06f" transform="rotate(6)"/>
+                <ellipse cx="0" cy="0" rx="18" ry="30" fill="#ffea3b" transform="rotate(78)"/>
+                <ellipse cx="0" cy="0" rx="18" ry="30" fill="#ffd23a" transform="rotate(150)"/>
+                <ellipse cx="0" cy="0" rx="18" ry="30" fill="#ffee58" transform="rotate(222)"/>
+                <ellipse cx="0" cy="0" rx="18" ry="30" fill="#fff36b" transform="rotate(294)"/>
+              </g>
+              <circle cx="0" cy="0" r="9" fill="#ffd84a" stroke="#fff2a7" stroke-width="2" style="filter:url(#glow)"/>
+            </g>
+          </g>
+
+        </g>
+
+        <!-- subtle speckles -->
+        <g fill="#ffffff" opacity="0.03">
+          <circle cx="120" cy="80" r="2"/>
+          <circle cx="220" cy="40" r="1.6"/>
+          <circle cx="340" cy="60" r="1.2"/>
+          <circle cx="420" cy="30" r="2.4"/>
+          <circle cx="500" cy="90" r="1.6"/>
+        </g>
+
+        <style>
+          /* keyframes para mecer tallos */
+          @keyframes sway1{ 0%{transform: rotate(-3deg);} 100%{transform: rotate(3deg);} }
+          @keyframes sway2{ 0%{transform: rotate(3deg);} 100%{transform: rotate(-3deg);} }
+          @keyframes sway3{ 0%{transform: rotate(-2deg);} 100%{transform: rotate(2deg);} }
+
+          .stem1{ transform-origin:center 420px; animation: sway1 2.8s ease-in-out infinite alternate; }
+          .stem2{ transform-origin:center 420px; animation: sway2 3.2s ease-in-out infinite alternate; }
+          .stem3{ transform-origin:center 420px; animation: sway3 2.6s ease-in-out infinite alternate; }
+        </style>
+      </svg>
+    </div>
+
+    <!-- opcional subtitulo (desactivado por petición): -->
+    <!-- <p class="subtitle">Las flores amarillas simbolizan la felicidad. Tú eres la mía ❤️</p> -->
+
+    <!-- Botón de entrada -->
+    <button id="miBoton" aria-label="Entrar a Adentro">Entrar 💖</button>
+
+    <!-- luciérnagas/chispas: colocadas dentro de la tarjeta -->
+    <div class="spark s1" aria-hidden="true"></div>
+    <div class="spark s2" aria-hidden="true"></div>
+    <div class="spark s3" aria-hidden="true"></div>
+    <div class="spark s4" aria-hidden="true"></div>
+  </div>
+
+<script>
+  // enlace al archivo Adentro.html (ruta relativa)
+  document.getElementById('miBoton').addEventListener('click', function(){
+    // Si ambos archivos están en la misma carpeta, usar solo "Adentro.html"
+    window.location.href = "Adentro.html";
+    // Si prefieres usar ruta absoluta local en tu PC, reemplaza por:
+    // window.location.href = "file:///C:/Users/elobo/Desktop/Aniversario/Adentro.html";
+  });
+</script>
+</body>
+</html>
